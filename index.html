@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlonsoChatBot | Tu Asistente Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Outfit for a modern feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for premium iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="blob-container">
+        <div class="blob"></div>
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <main class="chat-container glass">
+        <header class="chat-header">
+            <div class="bot-info">
+                <div class="bot-avatar glass-content">
+                    <i data-lucide="bot"></i>
+                </div>
+                <div class="bot-details">
+                    <h1>AlonsoChatBot</h1>
+                    <span class="status"><span class="pulse"></span> Online</span>
+                </div>
+            </div>
+            <button class="settings-btn" id="settingsBtn">
+                <i data-lucide="settings"></i>
+            </button>
+        </header>
+
+        <section class="messages-area" id="messagesArea">
+            <div class="message bot glass-content">
+                <p>¡Hola! Soy AlonsoChatBot. ¿En qué puedo ayudarte hoy?</p>
+                <span class="time">Ahora</span>
+            </div>
+        </section>
+
+        <footer class="chat-footer">
+            <form id="chatForm" class="input-wrapper glass">
+                <input type="text" id="userInput" placeholder="Escribe un mensaje..." autocomplete="off">
+                <button type="submit" class="send-btn" id="sendBtn">
+                    <i data-lucide="send"></i>
+                </button>
+            </form>
+        </footer>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal-overlay">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2>Configuración</h2>
+                <button id="closeSettings" class="close-btn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="systemPrompt">Personalidad del Bot:</label>
+                    <textarea id="systemPrompt"
+                        rows="3">Eres AlonsoChatBot, un asistente sumamente inteligente, divertido y muy amable. Responde siempre con un toque de elegancia y humor.</textarea>
+                </div>
+                <div class="setting-item">
+                    <button id="clearChat" class="danger-btn">Borrar Historial de Chat</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="primary-btn">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Setup Overlay -->
+    <div id="setupOverlay" class="modal-overlay">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2>🚀 ¡Bienvenido, Alonso!</h2>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.9rem; color: var(--text-dim);">Para activar a AlonsoChatBot, pega tu clave de
+                    Groq (gsk_...) aquí abajo. Solo tendrás que hacerlo una vez.</p>
+                <div class="setting-item">
+                    <input type="password" id="apiKeyInput" placeholder="gsk_..." class="glass-input">
+                </div>
+                <button id="startBot" class="primary-btn">Activar Mi ChatBot</button>
+            </div>
+            <div class="modal-footer">
+                <a href="https://console.groq.com/keys" target="_blank"
+                    style="font-size: 0.75rem; color: var(--primary);">¿No tienes una clave? Consíguela aquí gratis.</a>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
